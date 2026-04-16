@@ -1,0 +1,174 @@
+/* src/styles/pages.css */
+
+/* ─── Hashtag Page ───────────────────────────────────────── */
+.hashtag-page {
+    max-width: 660px;
+    margin: 0 auto;
+}
+
+.hashtag-page-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid var(--border);
+    background: white;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.hashtag-page-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.hashtag-page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.hashtag-page-count {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.hashtag-posts {
+    background: white;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.hashtag-loading {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+}
+
+/* General page container */
+.page {
+    min-height: 100vh;
+    background: var(--bg-secondary);
+}
+
+.page-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Socials Tabs (pages.css version) */
+.socials-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+    background: white;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 14px 14px 0 14px;
+}
+
+.socials-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+    bottom: -2px;
+}
+
+.socials-tab:hover {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.socials-tab.active {
+    color: var(--primary);
+    font-weight: 700;
+    border-bottom-color: var(--primary);
+}
+
+.socials-content {
+    background: white;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    min-height: 400px;
+}
+
+/* Placeholder pages */
+.placeholder-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 200px);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.placeholder-icon {
+    font-size: 72px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+}
+
+.placeholder-page h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.placeholder-page p {
+    font-size: 17px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.placeholder-description {
+    max-width: 480px;
+    font-size: 15px !important;
+    line-height: 1.6;
+    margin-top: 14px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-container { padding: 14px; }
+
+    .socials-tabs {
+        padding: 10px 10px 0;
+        gap: 2px;
+    }
+
+    .socials-tab {
+        padding: 10px 14px;
+        font-size: 13px;
+        flex: 1;
+        justify-content: center;
+    }
+
+    .placeholder-icon { font-size: 56px; }
+    .placeholder-page h1 { font-size: 26px; }
+    .placeholder-page p  { font-size: 15px; }
+    .placeholder-description { font-size: 13px !important; }
+}

@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  #Database services
+  db:
+    image: mysql:8.0
+    container_name: nearo-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nearo_app
+    ports:
+      - '3306:3306'
+    volumes:
+      #save DB data to the folder created previously
+      - ./mysql-data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+
+  api:
+    build: ./backend
+    container_name: nearo-api
+    restart: always
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - ./backend/uploads:/app/uploads
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASS: root
+      DB_NAME: nearo_app
+    depends_on:
+      - db
+
+  client:
+    build: ./frontend
+    container_name: nearo-client
+    ports:
+      - '5173:5173'
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    stdin_open: true
+    tty: true

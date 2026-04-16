@@ -1,0 +1,366 @@
+/* src/styles/carousel.css - WITH SLIDING ANIMATION */
+
+/* Friend Suggestions Carousel */
+.friend-suggestions {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.friend-suggestions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.friend-suggestions-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.friend-suggestions-subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.friend-suggestions-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 4px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.friend-suggestions-close:hover {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Carousel Wrapper */
+.friend-suggestions-carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Carousel Navigation Buttons */
+.carousel-nav {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-primary);
+    z-index: 2;
+}
+
+.carousel-nav:hover:not(:disabled) {
+    background: var(--bg-secondary);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: scale(1.1);
+}
+
+.carousel-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Carousel Viewport - Shows only visible cards */
+.carousel-viewport {
+    padding-top: 10px;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Carousel Track - Contains all cards and slides */
+.carousel-track {
+    display: flex;
+    gap: 16px;
+    user-select: none;
+}
+
+/* Suggestion Card */
+.suggestion-card {
+    flex: 0 0 200px;
+    /* Fixed width */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-primary);
+    transition: all 0.3s;
+}
+
+.suggestion-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(29, 155, 240, 0.15);
+    transform: translateY(-4px);
+}
+
+.suggestion-avatar {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 12px;
+    aspect-ratio: 1 / 1;
+}
+
+.suggestion-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.suggestion-avatar-placeholder {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.suggestion-info {
+    text-align: center;
+    margin-bottom: 12px;
+    width: 100%;
+}
+
+.suggestion-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.suggestion-username {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.suggestion-mutual {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.suggestion-follow-btn {
+    width: 100%;
+    padding: 8px 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.suggestion-follow-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(29, 155, 240, 0.3);
+}
+
+/* Progress Bar */
+.carousel-progress {
+    margin-top: 16px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.carousel-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 2px;
+}
+
+/* Feed Component */
+.feed-component {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Feed Tabs */
+.feed-tabs {
+    display: flex;
+    border-bottom: 2px solid var(--border);
+    background: white;
+}
+
+.feed-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+    bottom: -2px;
+}
+
+.feed-tab:hover {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+}
+
+.feed-tab.active {
+    color: var(--primary);
+    font-weight: 600;
+    border-bottom-color: var(--primary);
+}
+
+.feed-content {
+    min-height: 400px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .suggestion-card {
+        flex: 0 0 180px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .suggestion-card {
+        flex: 0 0 160px;
+    }
+
+    .suggestion-avatar,
+    .suggestion-avatar-placeholder {
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        min-height: 56px;
+    }
+
+    .suggestion-avatar-placeholder svg {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .friend-suggestions {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .friend-suggestions-title {
+        font-size: 16px;
+    }
+
+    .friend-suggestions-subtitle {
+        font-size: 13px;
+    }
+
+    .suggestion-card {
+        flex: 0 0 140px;
+        padding: 12px;
+    }
+
+    .suggestion-avatar,
+    .suggestion-avatar-placeholder {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        min-height: 48px;
+    }
+
+    .suggestion-avatar-placeholder svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .suggestion-name {
+        font-size: 14px;
+    }
+
+    .suggestion-username {
+        font-size: 12px;
+    }
+
+    .suggestion-mutual {
+        font-size: 11px;
+    }
+
+    .carousel-nav {
+        width: 32px;
+        height: 32px;
+    }
+
+    .carousel-nav svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .feed-tab {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .feed-tab svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .suggestion-card {
+        flex: 0 0 120px;
+        padding: 10px;
+    }
+
+    .carousel-nav {
+        display: none;
+    }
+
+    .friend-suggestions-carousel-wrapper {
+        gap: 0;
+    }
+
+    .carousel-progress {
+        margin-top: 12px;
+    }
+}
